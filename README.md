@@ -15,6 +15,14 @@ reasoning and the practice results. It answers every input line with
 exactly one JSON decision, never crashes on a malformed line (answers
 hold), and never calls a model or the network.
 
+## Practice result (Dec 1–4 practice window, 288 steps)
+
+Exact-integer replay of the house engine: score 1.0544, final 1.0809 BTC,
+worst drawdown 2.45%, 3 filled trades. The practice window was a smooth
+one-way uptrend, so the 5% stop never fired there and this score does not
+predict the final window (Dec 11–14, unseen); the stop only pays off if
+the final window falls more than 5%.
+
 ## Grade locally
 
 From the unpacked kit directory:

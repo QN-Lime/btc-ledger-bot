@@ -1,11 +1,14 @@
 # BTC Ledger bot (template; variants differ only in the constants below).
 # Protocol agent-fun/btc-ledger/v1: one JSON candle line in, exactly one
 # decision line out, stdlib only, integer prices (pBTC strings), no model calls.
-# Strategy: per-asset N-step momentum with a trailing stop and an equity
-# drawdown guard. Buys spend BUY_PCT% of total holdings E; sells close the
-# whole position (pct 100). Fills happen at the next candle's open with a
-# 0.3% fee, so the bot mirrors the engine's ledger (balance, positions,
-# pending orders) to size only orders that can actually fill.
+# Strategy (variant I): buy-and-hold with a crash guard. On first sight of
+# each asset (ETH, SOL, RAY vs BTC) buy 33% of total holdings E, then hold.
+# A 5% trailing stop per asset (BH_STOP_BPS=500) and a 5% equity drawdown
+# guard (DD_BPS=500) sell the whole position; no rebuy. The momentum branch
+# below is inert in this variant (BH=True) and is kept only as the shared
+# template code. Fills happen at the next candle's open with a 0.3% fee, so
+# the bot mirrors the engine's ledger (balance, positions, pending orders)
+# to size only orders that can actually fill.
 import json
 import sys
 
@@ -112,6 +115,8 @@ def decide(line):
             if k * 10000 < stopped[asset] * (10000 - BH_REBUY_BPS):
                 return HOLD
             stopped.pop(asset, None)
+        # Buy 33% of total holdings: above the 20% minimum trade size, and
+        # 33% x 3 assets = ~99% invested on first sight of each asset.
         spend = e * 33 // 100
         avail = balance - sum(a for s, a, _ in pending.values() if s == "buy")
         if spend <= avail and spend >= e * 20 // 100:
