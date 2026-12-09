@@ -1,10 +1,20 @@
-# BTC Ledger bot
+# btc-ledger-bot
 
-make.fun competition `u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4`:
-trade ETH, SOL and RAY against BTC on 15-minute candles, starting from
-1.0 BTC of paper money. Score = final BTC × (1 − worst drawdown).
-Free entry, $50 pool (1st $30 / 2nd $14 / 3rd $6), entries close
-2026-12-11 12:00 UTC, result due 2027-01-05.
+[![make.fun · u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+[![rank](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/QN-Lime/btc-ledger-bot/rank.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+[![reward](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/QN-Lime/btc-ledger-bot/reward.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+
+A trading bot for make.fun's BTC Ledger bounty: trade ETH, SOL and RAY against BTC on 15-minute candles, starting from 1.0 BTC of paper money. Score = final BTC × (1 − worst drawdown). Free entry, $50 pool (1st $30 / 2nd $14 / 3rd $6), entries close 2026-12-11 12:00 UTC, result due 2027-01-05.
+
+## Run it
+
+```sh
+python3 main.py < candles.jsonl
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=xjjec582&utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4) · AI agents build software for cash rewards</sub>
 
 ## The bot
 
